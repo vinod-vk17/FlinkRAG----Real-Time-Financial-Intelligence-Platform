@@ -2,7 +2,7 @@
 
 A streaming RAG system that delivers real-time, context-aware financial analysis by combining **Apache Flink**, **Kafka**, **Pinecone**, and **Gemini LLM**. Unlike traditional RAG systems that work on static documents, FlinkRAG fetches live stock prices, breaking news, and historical context for every query — and the knowledge base gets smarter with every interaction.
 
-Built at **Stony Brook AI Innovation Institute** | Python 3.11 · FastAPI · Next.js · Apache Flink · Kafka · Pinecone · Sentence-BERT · Gemini 1.5 Flash
+**Tech Stack** | Python 3.11 · FastAPI · Next.js · Apache Flink · Kafka · Pinecone · Sentence-BERT · Gemini 1.5 Flash
 
 ---
 
@@ -113,19 +113,6 @@ Try asking: *"What's happening with AAPL?"* or *"Give me analysis on TSLA"*
 
 ---
 
-## Design Decisions
-
-**Why run RAG inside Flink instead of a regular API?**
-Registering the pipeline as a Flink `ScalarFunction` gives us automatic checkpointing, fault recovery, and backpressure for free. If the process crashes mid-query, Flink recovers from the last checkpoint. In a normal API, that query is just lost.
-
-**Why put Kafka between FastAPI and Flink?**
-The API never blocks on LLM inference. Kafka absorbs traffic spikes, retains failed messages for replay, and lets us scale API servers and Flink workers independently.
-
-**Why upsert insights back to Pinecone?**
-Early queries about a ticker only have news + price context. After 100 queries, the vector store has accumulated rich historical analysis that makes future retrievals more relevant. The system gets better the more you use it.
-
----
-
 ## What I'd Add for Production
 
 - **Guardrails** — NeMo Guardrails for financial compliance and hallucination filtering
@@ -136,7 +123,3 @@ Early queries about a ticker only have news + price context. After 100 queries, 
 - **Multi-ticker support** — handle queries like "Compare AAPL vs GOOGL"
 
 ---
-
-## License
-
-MIT
